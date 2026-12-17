@@ -220,7 +220,8 @@ body::before {
 
 .resume-page-preview {
   width: 100%;
-  height: clamp(32rem, calc(100vh - 15rem), 60rem);
+  height: calc(100vh - 15rem);
+  min-height: 32rem;
 }
 
 .resume-page-preview iframe {
