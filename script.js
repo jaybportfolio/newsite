@@ -1,5 +1,3 @@
-const tabs = document.querySelectorAll('.tab-btn');
-const panels = document.querySelectorAll('.panel');
 const resumePreview = document.querySelector('.resume-page-preview iframe');
 const resumeViewerFrame = document.querySelector('#resume-viewer iframe');
 
@@ -9,34 +7,18 @@ function loadResumeFrame(frame) {
   }
 }
 
-function activateTab(targetId) {
-  tabs.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.target === targetId);
-  });
-
-  panels.forEach((panel) => {
-    panel.classList.remove('active');
-    if (panel.id === targetId) {
-      void panel.offsetWidth;
-      panel.classList.add('active');
+const resumePreviewObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      loadResumeFrame(resumePreview);
+      observer.unobserve(entry.target);
     }
   });
+}, { rootMargin: '200px 0px' });
 
-  if (targetId === 'resume') {
-    loadResumeFrame(resumePreview);
-  }
-}
+resumePreviewObserver.observe(resumePreview);
 
-tabs.forEach((tab) => {
-  tab.addEventListener('click', () => activateTab(tab.dataset.target));
-});
-
-// CTA buttons that jump to another tab
-document.querySelectorAll('[data-jump]').forEach((btn) => {
-  btn.addEventListener('click', () => activateTab(btn.dataset.jump));
-});
-
-// Category filter buttons in Designs tab
+// Category filter buttons in Designs section
 const filterBtns = document.querySelectorAll('.filter-btn');
 const designCards = document.querySelectorAll('.design-card');
 
