@@ -1,5 +1,13 @@
 const tabs = document.querySelectorAll('.tab-btn');
 const panels = document.querySelectorAll('.panel');
+const resumePreview = document.querySelector('.resume-page-preview iframe');
+const resumeViewerFrame = document.querySelector('#resume-viewer iframe');
+
+function loadResumeFrame(frame) {
+  if (!frame.hasAttribute('src')) {
+    frame.src = frame.dataset.src;
+  }
+}
 
 function activateTab(targetId) {
   tabs.forEach((btn) => {
@@ -13,6 +21,10 @@ function activateTab(targetId) {
       panel.classList.add('active');
     }
   });
+
+  if (targetId === 'resume') {
+    loadResumeFrame(resumePreview);
+  }
 }
 
 tabs.forEach((tab) => {
@@ -78,6 +90,7 @@ const openResumeBtn = document.querySelector('[data-open-resume]');
 const closeResumeBtn = document.querySelector('.resume-viewer-close');
 
 function openResumeViewer() {
+  loadResumeFrame(resumeViewerFrame);
   resumeViewer.classList.add('open');
   resumeViewer.setAttribute('aria-hidden', 'false');
   document.body.classList.add('resume-viewer-open');
